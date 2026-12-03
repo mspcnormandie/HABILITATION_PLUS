@@ -12,3 +12,4 @@ window.HP_CONFIG = {
   ADMIN_URL: '',
   VERSION: '1.2.0'
 };
+
