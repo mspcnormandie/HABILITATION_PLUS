@@ -1,5 +1,5 @@
 /*
- * HABILITATION_PLUS — js/config.js — Version 1.0.0 — 3 décembre 2026
+ * HABILITATION_PLUS — js/config.js — Version 1.2.0 — 3 décembre 2026
  *
  * SEUL fichier à compléter, une seule fois, pendant l'installation :
  *  API_URL   : adresse du déploiement « API élèves » (se termine par /exec)
@@ -8,7 +8,7 @@
  * Ces adresses ne sont pas secrètes : aucune donnée d'élève n'est dans ce fichier.
  */
 window.HP_CONFIG = {
-  API_URL: 'https://script.google.com/macros/s/AKfycbxtngHDnDvoDC3Vfgn1VEXxLIlNRCiGth3JEjVLiwbvP_Lg_UFZ8IMSibLPQsSeWVS0/exec',
-  ADMIN_URL: 'https://script.google.com/macros/s/AKfycbykI_Bz2fncuR0JOzLYgjEtI3H6SEOQ8Jt5geE73lnfoSPPLM-kbybQpLOgLwDoA7JG/exec',
-  VERSION: '1.0.0'
+  API_URL: '',
+  ADMIN_URL: '',
+  VERSION: '1.2.0'
 };

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- HABILITATION_PLUS — connexion.html — Version 1.0.0 — 3 décembre 2026 — Espace élèves -->
+<!-- HABILITATION_PLUS — connexion.html — Version 1.2.0 — 3 décembre 2026 — Espace élèves
+     1.2.0 : paramètre ?suite= pour revenir directement à un QCM après la connexion (liens, QR codes). -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -60,6 +61,12 @@
   const $ = id => document.getElementById(id);
   const el = HP.el;
   $('version').textContent = 'version ' + ((window.HP_CONFIG || {}).VERSION || '');
+
+  // Lien direct vers un QCM (QR code) : connexion.html?suite=jeux/jeu.html?id=JEU-B0V-04
+  const suite = (() => {
+    const s = new URLSearchParams(location.search).get('suite') || '';
+    return /^(jeux\/jeu|evaluations\/evaluation)\.html\?id=[A-Za-z0-9_-]+$/.test(s) ? s : '';
+  })();
 
   const TYPES = {
     COURS: { titre: 'Cours', bouton: 'Ouvrir le cours' },
@@ -137,6 +144,7 @@
       $('date').value = '';
       HP.enregistrerSession(r.jeton, r.eleve, r.duree);
       message('message-connexion', '');
+      if (suite) { location.href = suite; return; }
       afficherEleve();
     } catch (err) {
       message('message-connexion', err.message, 'erreur');
@@ -233,7 +241,12 @@
   // Au retour d'un jeu (bouton Précédent), on rafraîchit les notes.
   window.addEventListener('pageshow', ev => { if (ev.persisted && HP.session()) afficherEleve(); });
 
-  HP.session() ? afficherEleve() : afficherConnexion();
+  if (HP.session() && suite) location.replace(suite);
+  else if (HP.session()) afficherEleve();
+  else {
+    afficherConnexion();
+    if (suite) message('message-connexion', 'Connecte-toi : tu iras ensuite directement à ton QCM.');
+  }
 }
 </script>
 </body>

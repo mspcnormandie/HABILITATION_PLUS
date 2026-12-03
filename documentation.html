@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- HABILITATION_PLUS — documentation.html — Version 1.1.0 — 3 décembre 2026 — Carte mentale, installation, historique -->
+<!-- HABILITATION_PLUS — documentation.html — Version 1.2.0 — 3 décembre 2026 — Carte mentale, installation, historique -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -22,11 +22,11 @@
 <body>
 <header class="barre">
   <a class="marque" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 L38 35 H2 Z" fill="#ffd200" stroke="#16181b" stroke-width="2" stroke-linejoin="round"/><path d="M22 12 L14 24 H20 L17 32 L27 19 H21 Z" fill="#16181b"/></svg><span>HABILITATION<b>_PLUS</b></span></a>
-  <span class="infos">Documentation — version 1.1.0</span>
+  <span class="infos">Documentation — version 1.2.0</span>
 </header>
 <main class="page fiche" style="max-width:1080px">
   <h1>Documentation</h1>
-  <nav class="sommaire"><a href="#carte">Carte mentale</a><a href="#maj110">Mise à jour 1.1.0</a><a href="#admin">Administration</a><a href="#fichiers">Fichiers</a><a href="#onglets">Classeur</a><a href="#installation">Installation</a><a href="#eleves">Ajouter des élèves</a><a href="#historique">Historique</a></nav>
+  <nav class="sommaire"><a href="#carte">Carte mentale</a><a href="#maj120">Mise à jour 1.2.0</a><a href="#qr">Liens des QCM</a><a href="#maj110">Mise à jour 1.1.0</a><a href="#admin">Administration</a><a href="#fichiers">Fichiers</a><a href="#onglets">Classeur</a><a href="#installation">Installation</a><a href="#eleves">Ajouter des élèves</a><a href="#historique">Historique</a></nav>
 
   <section id="carte">
     <h2>Carte mentale de l'application</h2>
@@ -74,12 +74,14 @@
         <tr><td>GitHub, racine</td><td><code>README.md</code></td><td>Présentation du dépôt et versions</td></tr>
         <tr><td>GitHub, <code>jeux/</code></td><td><code>jeu.html</code></td><td>Page des jeux (mode entraînement)</td></tr>
         <tr><td>GitHub, <code>evaluations/</code></td><td><code>evaluation.html</code></td><td>Page des évaluations (correction à la fin)</td></tr>
-        <tr><td>GitHub, <code>cours/</code> et <code>tp/</code></td><td><code>exemple.html</code></td><td>Fiches d'exemple, à remplacer par les tiennes</td></tr>
+        <tr><td>GitHub, <code>cours/</code></td><td><code>b0v-00-…pdf</code> à <code>b0v-10-…pdf</code></td><td>Les 11 chapitres du cours B0V (PDF allégés)</td></tr>
+        <tr><td>GitHub, <code>cours/</code> et <code>tp/</code></td><td><code>exemple.html</code></td><td>Fiches d'exemple de la 1.0 (désactivées)</td></tr>
         <tr><td>GitHub, <code>js/</code></td><td><code>config.js</code>, <code>api.js</code>, <code>jeu.js</code>, <code>sons.js</code></td><td>Adresse du serveur, communication, moteur, sons</td></tr>
         <tr><td>GitHub, <code>css/</code></td><td><code>style.css</code></td><td>Apparence commune</td></tr>
         <tr><td>GitHub, <code>images/</code></td><td><code>personnage.svg</code></td><td>Volt, le personnage ; ajoute ici tes illustrations</td></tr>
         <tr><td>Apps Script</td><td><code>Code.gs</code>, <code>Securite.gs</code>, <code>Eleves.gs</code>, <code>Installation.gs</code></td><td>Serveur : API, sécurité, espace élèves, installation</td></tr>
-        <tr><td>Apps Script</td><td><code>Admin.gs</code>, <code>Admin.html</code></td><td>Tableau de bord administrateur et ses fonctions (v1.1.0)</td></tr>
+        <tr><td>Apps Script</td><td><code>ContenuB0V.gs</code></td><td>Chargement du cours B0V : 11 cours, 11 QCM de 20 questions, évaluation finale (v1.2.0)</td></tr>
+        <tr><td>Apps Script</td><td><code>Administration.gs</code>, <code>Admin.html</code></td><td>Tableau de bord administrateur et ses fonctions (v1.1.0)</td></tr>
       </tbody>
     </table>
   </section>
@@ -106,12 +108,34 @@
     </table>
   </section>
 
+  <section id="maj120">
+    <h2>Mise à jour vers la version 1.2.0</h2>
+    <h3>A. Apps Script</h3>
+    <ol class="etapes">
+      <li>Remplace le contenu de <strong>Code.gs</strong>, <strong>Eleves.gs</strong>, <strong>installation.gs</strong>, <strong>Administration.gs</strong> et <strong>Admin.html</strong> par les nouvelles versions (vérifie la ligne 3 de chaque fichier : Version 1.2.0).</li>
+      <li>Ajoute un fichier <strong>Script</strong> nommé <code>ContenuB0V</code> et colle le contenu de <code>ContenuB0V.gs</code>.</li>
+      <li>Ne touche pas à <strong>Securite.gs</strong> (inchangé).</li>
+      <li>Enregistre, puis lance dans cet ordre : <strong>installer</strong> (ajoute la colonne Sources dans EVALUATIONS), puis <strong>chargerContenuB0V</strong> (11 cours, 11 QCM, 220 questions, évaluation finale), puis <strong>verifierServeur</strong>.</li>
+      <li>Mets à jour les deux déploiements : <strong>Gérer les déploiements</strong>, crayon, <strong>Nouvelle version</strong>, pour « API élèves » puis pour « Administration ».</li>
+    </ol>
+    <h3>B. GitHub</h3>
+    <ol class="etapes">
+      <li>Envoie le dossier <strong>cours</strong> (les 11 PDF), et remplace <code>connexion.html</code>, <code>js/jeu.js</code>, <code>documentation.html</code> et <code>README.md</code>.</li>
+      <li>Dans <code>js/config.js</code>, change seulement <code>VERSION: '1.1.0'</code> en <code>VERSION: '1.2.0'</code>.</li>
+    </ol>
+  </section>
+
+  <section id="qr">
+    <h2>Liens directs des QCM (pour tes QR codes)</h2>
+    <p>Un lien direct ouvre la connexion puis amène l'élève directement au QCM. Adresse : <code>https://mspcnormandie.github.io/HABILITATION_PLUS/</code> suivie du chemin indiqué dans l'administration (🔗), par exemple <code>jeux/jeu.html?id=JEU-B0V-04</code> pour le chapitre 4, et <code>evaluations/evaluation.html?id=EVAL-B0V-FINALE</code> pour l'évaluation finale.</p>
+  </section>
+
   <section id="maj110">
     <h2>Mise à jour vers la version 1.1.0</h2>
     <h3>A. Apps Script (3 fichiers)</h3>
     <ol class="etapes">
       <li><strong>Code.gs</strong> : clique dessus, Ctrl+A, Suppr, puis colle le nouveau <code>Code.gs</code>. Vérifie que la ligne 3 affiche <code>Fichier : Code.gs — Version 1.1.0</code>.</li>
-      <li><strong>Admin.gs</strong> (nouveau) : <strong>+</strong> à côté de « Fichiers », <strong>Script</strong>, nom <code>Admin</code>, puis colle le contenu de <code>Admin.gs</code>.</li>
+      <li><strong>Administration.gs</strong> (nouveau) : <strong>+</strong> à côté de « Fichiers », <strong>Script</strong>, nom <code>Administration</code>, puis colle le contenu de <code>Administration.gs</code>. (Apps Script refuse deux fichiers de même nom, même de types différents : le script ne doit donc pas s'appeler Admin.)</li>
       <li><strong>Admin.html</strong> (nouveau) : <strong>+</strong> à côté de « Fichiers », <strong>HTML</strong> (et non Script), nom <code>Admin</code>, puis remplace tout son contenu par celui de <code>Admin.html</code>.</li>
       <li>Ne touche pas à Securite.gs, Eleves.gs et Installation.gs : ils sont inchangés.</li>
       <li>Enregistre. Choisis la fonction <strong>verifierServeur</strong> puis <strong>Exécuter</strong>. Google demande une nouvelle autorisation (accès à Google Drive, pour les sauvegardes et les exports) : accepte comme la première fois. Le journal doit afficher « Serveur complet (version 1.1.0) ».</li>
@@ -184,7 +208,8 @@
     <table>
       <thead><tr><th>Version</th><th>Date</th><th>Modifications</th></tr></thead>
       <tbody>
-        <tr><td>1.1.0</td><td>3 décembre 2026</td><td>Administration à 8 tuiles (Admin.gs, Admin.html), niveaux par classe, affectations « Ouvert à », import Pronote, déblocage, report CPRO, export Excel, sauvegarde et restauration, réglages. Code.gs : page d'administration, message « Serveur incomplet », fonction verifierServeur.</td></tr>
+        <tr><td>1.2.0</td><td>3 décembre 2026</td><td>Cours B0V du professeur en ligne (11 PDF), 11 QCM de 20 questions rédigés à partir des chapitres, évaluation finale de 30 questions (2 essais) tirées dans les 11 QCM (colonne Sources), import de questions par copier-coller, liens directs des QCM pour les QR codes, installer() complète les colonnes manquantes.</td></tr>
+        <tr><td>1.1.0</td><td>3 décembre 2026</td><td>Administration à 8 tuiles (Administration.gs, Admin.html), niveaux par classe, affectations « Ouvert à », import Pronote, déblocage, report CPRO, export Excel, sauvegarde et restauration, réglages. Code.gs : page d'administration, message « Serveur incomplet », fonction verifierServeur.</td></tr>
         <tr><td>1.0.0</td><td>3 décembre 2026</td><td>Première version : serveur Apps Script écrit à neuf (API à liste fermée, blocage après 5 dates fausses, jetons de 30 min), création automatique du classeur (13 onglets), accueil, connexion par groupe et nom, tableau de bord élève avec progression, moteur unique jeux et évaluations, jeu B0 de 24 questions, fiches cours et TP d'exemple, documentation.</td></tr>
       </tbody>
     </table>

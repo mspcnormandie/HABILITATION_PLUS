@@ -1,5 +1,6 @@
 /*
- * HABILITATION_PLUS — js/jeu.js — Version 1.0.0 — 3 décembre 2026
+ * HABILITATION_PLUS — js/jeu.js — Version 1.2.0 — 3 décembre 2026
+ * Historique : 1.2.0 sans session, renvoi vers la connexion puis retour direct à l'activité (liens et QR codes).
  *
  * Moteur unique des jeux (jeux/jeu.html) et des évaluations (evaluations/evaluation.html).
  * La page indique son mode avec <body data-type="JEU"> ou <body data-type="EVAL">.
@@ -24,6 +25,12 @@
   var verrou = false;
 
   function dire(texte) { bulle.textContent = texte; }
+
+  /** Page de connexion qui ramène directement à cette activité après la connexion. */
+  function lienConnexion() {
+    var page = (TYPE === 'EVAL' ? 'evaluations/evaluation.html' : 'jeux/jeu.html') + '?id=' + encodeURIComponent(ID);
+    return '../connexion.html?suite=' + encodeURIComponent(page);
+  }
 
   /* ---------- Synthèse vocale et sons ---------- */
 
@@ -55,8 +62,8 @@
     var m = el('div', e.message, 'message erreur');
     zone.append(m);
     var actions = el('div', null, 'actions');
-    var retour = el('a', 'Retour à mes activités', 'btn');
-    retour.href = '../connexion.html';
+    var retour = el('a', e.code === 'SESSION' ? 'Me reconnecter' : 'Retour à mes activités', 'btn');
+    retour.href = e.code === 'SESSION' ? lienConnexion() : '../connexion.html';
     actions.append(retour);
     if (e.code === 'RESEAU') actions.append(bouton('Réessayer', demarrer, true));
     zone.append(actions);
@@ -72,7 +79,7 @@
 
   async function demarrer() {
     var s = HP.session();
-    if (!s) { location.href = '../connexion.html'; return; }
+    if (!s) { location.href = lienConnexion(); return; }
     document.getElementById('qui').textContent = s.eleve.prenom + ' ' + s.eleve.nom + ' — ' + s.eleve.classe;
     zone.replaceChildren(el('p', 'Préparation de l\'activité…', 'doux'));
     try {
