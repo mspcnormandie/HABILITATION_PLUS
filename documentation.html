@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- HABILITATION_PLUS — documentation.html — Version 1.0.0 — 3 décembre 2026 — Carte mentale, installation, historique -->
+<!-- HABILITATION_PLUS — documentation.html — Version 1.1.0 — 3 décembre 2026 — Carte mentale, installation, historique -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -22,11 +22,11 @@
 <body>
 <header class="barre">
   <a class="marque" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 L38 35 H2 Z" fill="#ffd200" stroke="#16181b" stroke-width="2" stroke-linejoin="round"/><path d="M22 12 L14 24 H20 L17 32 L27 19 H21 Z" fill="#16181b"/></svg><span>HABILITATION<b>_PLUS</b></span></a>
-  <span class="infos">Documentation — version 1.0.0</span>
+  <span class="infos">Documentation — version 1.1.0</span>
 </header>
 <main class="page fiche" style="max-width:1080px">
   <h1>Documentation</h1>
-  <nav class="sommaire"><a href="#carte">Carte mentale</a><a href="#fichiers">Fichiers</a><a href="#onglets">Classeur</a><a href="#installation">Installation</a><a href="#eleves">Ajouter des élèves</a><a href="#historique">Historique</a></nav>
+  <nav class="sommaire"><a href="#carte">Carte mentale</a><a href="#maj110">Mise à jour 1.1.0</a><a href="#admin">Administration</a><a href="#fichiers">Fichiers</a><a href="#onglets">Classeur</a><a href="#installation">Installation</a><a href="#eleves">Ajouter des élèves</a><a href="#historique">Historique</a></nav>
 
   <section id="carte">
     <h2>Carte mentale de l'application</h2>
@@ -51,13 +51,13 @@
           <text x="24" y="450">config.js : adresse du serveur</text><text x="24" y="470">api.js : appels + session 30 min</text><text x="24" y="490">sons.js : sons générés</text><text x="24" y="510">style.css : apparence commune</text>
           <rect x="790" y="30" width="300" height="130" rx="9" fill="#1a222b" stroke="#4fb3e8" stroke-width="2"/>
           <text x="804" y="56" font-weight="700" font-size="16">Serveur Apps Script</text>
-          <text x="804" y="80">Code.gs : API, liste fermée</text><text x="804" y="100">Securite.gs : date, blocage, jetons</text><text x="804" y="120">Eleves.gs : activités, correction</text><text x="804" y="140">Installation.gs : création du classeur</text>
+          <text x="804" y="80">Code.gs : API, admin, diagnostic</text><text x="804" y="100">Securite.gs : date, blocage, jetons</text><text x="804" y="120">Eleves.gs : activités, correction</text><text x="804" y="140">Installation.gs : création du classeur</text>
           <rect x="790" y="225" width="300" height="110" rx="9" fill="#1a222b" stroke="#4fb3e8" stroke-width="2"/>
           <text x="804" y="251" font-weight="700" font-size="16">Classeur privé (13 onglets)</text>
           <text x="804" y="275">CLASSES, ELEVES, NIVEAUX</text><text x="804" y="295">COURS, TP, JEUX, EVALUATIONS</text><text x="804" y="315">QUESTIONS, AFFECTATIONS, RESULTATS…</text>
           <rect x="790" y="400" width="300" height="130" rx="9" fill="#1a222b" stroke="#2fb36a" stroke-width="2"/>
-          <text x="804" y="426" font-weight="700" font-size="16">À venir</text>
-          <text x="804" y="450">v1.1 : administration à 8 tuiles,</text><text x="804" y="470">import Pronote, export Excel,</text><text x="804" y="490">sauvegarde, report CPRO</text><text x="804" y="510">v1.2 : documentation finale</text>
+          <text x="804" y="426" font-weight="700" font-size="16">Administration (Admin.html)</text>
+          <text x="804" y="450">8 tuiles, niveaux, « Ouvert à »</text><text x="804" y="470">import Pronote, export Excel</text><text x="804" y="490">report CPRO, sauvegarde</text><text x="804" y="510">accès : ton compte Google seul</text>
         </g>
       </svg>
     </div>
@@ -79,6 +79,7 @@
         <tr><td>GitHub, <code>css/</code></td><td><code>style.css</code></td><td>Apparence commune</td></tr>
         <tr><td>GitHub, <code>images/</code></td><td><code>personnage.svg</code></td><td>Volt, le personnage ; ajoute ici tes illustrations</td></tr>
         <tr><td>Apps Script</td><td><code>Code.gs</code>, <code>Securite.gs</code>, <code>Eleves.gs</code>, <code>Installation.gs</code></td><td>Serveur : API, sécurité, espace élèves, installation</td></tr>
+        <tr><td>Apps Script</td><td><code>Admin.gs</code>, <code>Admin.html</code></td><td>Tableau de bord administrateur et ses fonctions (v1.1.0)</td></tr>
       </tbody>
     </table>
   </section>
@@ -101,6 +102,42 @@
         <tr><td>AVIS</td><td>Appréciations par tranche de note, tirées au hasard</td></tr>
         <tr><td>PARAMETRES</td><td>Seuil de réussite, durée de session, nombre d'essais, durée du blocage</td></tr>
         <tr><td>JOURNAL</td><td>Échecs de connexion, blocages, erreurs (jamais de date de naissance)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="maj110">
+    <h2>Mise à jour vers la version 1.1.0</h2>
+    <h3>A. Apps Script (3 fichiers)</h3>
+    <ol class="etapes">
+      <li><strong>Code.gs</strong> : clique dessus, Ctrl+A, Suppr, puis colle le nouveau <code>Code.gs</code>. Vérifie que la ligne 3 affiche <code>Fichier : Code.gs — Version 1.1.0</code>.</li>
+      <li><strong>Admin.gs</strong> (nouveau) : <strong>+</strong> à côté de « Fichiers », <strong>Script</strong>, nom <code>Admin</code>, puis colle le contenu de <code>Admin.gs</code>.</li>
+      <li><strong>Admin.html</strong> (nouveau) : <strong>+</strong> à côté de « Fichiers », <strong>HTML</strong> (et non Script), nom <code>Admin</code>, puis remplace tout son contenu par celui de <code>Admin.html</code>.</li>
+      <li>Ne touche pas à Securite.gs, Eleves.gs et Installation.gs : ils sont inchangés.</li>
+      <li>Enregistre. Choisis la fonction <strong>verifierServeur</strong> puis <strong>Exécuter</strong>. Google demande une nouvelle autorisation (accès à Google Drive, pour les sauvegardes et les exports) : accepte comme la première fois. Le journal doit afficher « Serveur complet (version 1.1.0) ».</li>
+      <li>Mets à jour l'API élèves : <strong>Déployer → Gérer les déploiements</strong>, crayon, Version <strong>Nouvelle version</strong>, <strong>Déployer</strong>.</li>
+      <li>Crée le déploiement d'administration : <strong>Déployer → Nouveau déploiement</strong>, Application Web, description <code>Administration v1.1.0</code>, Exécuter en tant que <strong>Moi</strong>, Qui a accès <strong>Moi uniquement</strong>, <strong>Déployer</strong>. Copie son URL (elle se termine par <code>/exec</code>, différente de celle des élèves).</li>
+    </ol>
+    <h3>B. GitHub</h3>
+    <ol class="etapes">
+      <li>Ouvre <code>js/config.js</code>, crayon, et colle l'URL d'administration entre les apostrophes de <code>ADMIN_URL: ''</code>. <strong>Ne remplace pas le fichier entier</strong> : API_URL doit rester tel quel. <strong>Commit changes</strong>.</li>
+      <li>Remplace <code>documentation.html</code> et <code>README.md</code> par les nouvelles versions (Add file → Upload files).</li>
+      <li>Sur la page d'accueil du site, la carte <strong>Administration</strong> est maintenant active : elle ouvre le tableau de bord, réservé à ton compte Google.</li>
+    </ol>
+    <p>Si plus tard un fichier du serveur manque ou est incomplet, la page élève affiche « Serveur incomplet » et la fonction <strong>verifierServeur</strong> indique lequel.</p>
+  </section>
+
+  <section id="admin">
+    <h2>Utiliser l'administration</h2>
+    <table>
+      <thead><tr><th>Tuile</th><th>Ce que tu peux faire</th></tr></thead>
+      <tbody>
+        <tr><td>Gestion des classes</td><td>Ajouter, renommer (les élèves suivent), supprimer des classes et des groupes ; gérer la liste des niveaux. Le tableau « Gestion des niveaux d'habilitation » de l'accueil coche le niveau préparé par chaque classe.</td></tr>
+        <tr><td>Gestion des élèves</td><td>Ajouter, modifier, désactiver, supprimer ; débloquer un élève après trop de dates fausses ; <strong>Importer depuis Pronote</strong> (fichier Excel ou CSV, ou copier-coller depuis Excel). Un élève déjà présent est mis à jour, jamais dupliqué.</td></tr>
+        <tr><td>Cours, TP</td><td>Titre, description, lien de la page, et <strong>Ouvert à</strong> : niveaux (B0…), classes complètes (2MPIA) ou groupes (2MPIA1).</td></tr>
+        <tr><td>Jeux et QCM, Évaluations</td><td>Créer l'activité, puis <strong>Questions</strong> : jusqu'à 4 réponses, la bonne, une explication, une illustration facultative. La pastille indique si assez de questions sont actives.</td></tr>
+        <tr><td>Résultats</td><td>Filtrer par classe, activité, report CPRO ; cocher « reporté » ; <strong>Exporter vers Excel</strong> (onglets Synthèse et Détail, rangés dans le dossier HABILITATION_PLUS_EXPORTS de ton Drive) ; modifier les avis automatiques.</td></tr>
+        <tr><td>Sauvegarde</td><td>Copie complète du classeur dans HABILITATION_PLUS_SAUVEGARDES ; restauration (précédée d'une sauvegarde automatique) ; réglages (seuil de réussite, durée de session, essais, blocage) ; journal.</td></tr>
       </tbody>
     </table>
   </section>
@@ -137,8 +174,8 @@
   </section>
 
   <section id="eleves">
-    <h2>Ajouter des élèves (en attendant l'administration v1.1)</h2>
-    <p>Dans l'onglet <strong>ELEVES</strong>, une ligne par élève : un ID unique (E0002, E0003…), Nom, Prénom, groupe dans <strong>Classe</strong> (2MPIA1, 2MPIA2, 1MSPC1…), date au format <strong>JJ/MM/AAAA</strong>, case <strong>Actif</strong> cochée. Tu peux coller une liste depuis Excel. L'import automatique du fichier Pronote arrivera en version 1.1.</p>
+    <h2>Ajouter des élèves directement dans le classeur</h2>
+    <p>Dans l'onglet <strong>ELEVES</strong>, une ligne par élève : un ID unique (E0002, E0003…), Nom, Prénom, groupe dans <strong>Classe</strong> (2MPIA1, 2MPIA2, 1MSPC1…), date au format <strong>JJ/MM/AAAA</strong>, case <strong>Actif</strong> cochée. Le plus simple reste la tuile « Gestion des élèves » de l'administration.</p>
     <p>Pour ouvrir une activité à une classe entière, ajoute une ligne dans <strong>AFFECTATIONS</strong> avec la cible <code>2MPIA</code> ; pour un seul groupe, <code>2MPIA1</code> ; pour un niveau, <code>B0</code>.</p>
   </section>
 
@@ -147,6 +184,7 @@
     <table>
       <thead><tr><th>Version</th><th>Date</th><th>Modifications</th></tr></thead>
       <tbody>
+        <tr><td>1.1.0</td><td>3 décembre 2026</td><td>Administration à 8 tuiles (Admin.gs, Admin.html), niveaux par classe, affectations « Ouvert à », import Pronote, déblocage, report CPRO, export Excel, sauvegarde et restauration, réglages. Code.gs : page d'administration, message « Serveur incomplet », fonction verifierServeur.</td></tr>
         <tr><td>1.0.0</td><td>3 décembre 2026</td><td>Première version : serveur Apps Script écrit à neuf (API à liste fermée, blocage après 5 dates fausses, jetons de 30 min), création automatique du classeur (13 onglets), accueil, connexion par groupe et nom, tableau de bord élève avec progression, moteur unique jeux et évaluations, jeu B0 de 24 questions, fiches cours et TP d'exemple, documentation.</td></tr>
       </tbody>
     </table>

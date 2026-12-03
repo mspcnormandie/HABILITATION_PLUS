@@ -17,4 +17,5 @@ Installation, carte mentale et description des fichiers : `documentation.html`.
 
 | Version | Date | Modifications |
 |---|---|---|
+| 1.1.0 | 3 décembre 2026 | Administration : 8 tuiles, niveaux, affectations, import Pronote, export Excel, report CPRO, sauvegarde et restauration. |
 | 1.0.0 | 3 décembre 2026 | Première version : serveur, connexion élève, moteur de jeu et d'évaluation, jeu B0 de 24 questions, fiches d'exemple, documentation. |
