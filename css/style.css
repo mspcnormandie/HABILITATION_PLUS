@@ -1,0 +1,157 @@
+/*
+ * HABILITATION_PLUS — css/style.css — Version 1.0.0 — 3 décembre 2026
+ * Feuille de style commune : accueil, connexion, jeux, évaluations, cours, TP.
+ * Couleurs inspirées de la signalisation électrique : ardoise, jaune sécurité.
+ */
+:root {
+  --fond: #11161c; --panneau: #1a222b; --panneau2: #222c37; --bord: #33414f;
+  --texte: #eef2f5; --doux: #a9b6c2; --jaune: #ffd200; --jaune2: #ffe466;
+  --rouge: #e5483f; --vert: #2fb36a; --bleu: #4fb3e8;
+  --rayon: 14px; --ombre: 0 14px 34px rgba(0, 0, 0, .35);
+}
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; background: var(--fond); }
+body {
+  margin: 0; min-height: 100vh; color: var(--texte);
+  background: radial-gradient(ellipse at top, #1f2b37 0%, var(--fond) 65%) fixed;
+  font: 17px/1.5 "Barlow", system-ui, "Segoe UI", Arial, sans-serif;
+}
+h1, h2, h3 { font-family: "Barlow Condensed", "Barlow", sans-serif; line-height: 1.1; margin: 0 0 .5em; text-wrap: balance; }
+h1 { font-size: clamp(30px, 5vw, 46px); }
+h2 { font-size: clamp(22px, 3.4vw, 30px); }
+h3 { font-size: 21px; }
+a { color: var(--jaune); }
+p { margin: 0 0 .8em; }
+.cache { display: none !important; }
+.doux { color: var(--doux); }
+.petit { font-size: 14px; }
+
+/* Bandeau supérieur */
+.barre {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 10px max(4vw, 14px); background: #0c1015; border-bottom: 4px solid var(--jaune);
+}
+.marque { display: flex; align-items: center; gap: 10px; color: var(--texte); text-decoration: none;
+  font: 700 22px/1 "Barlow Condensed", sans-serif; letter-spacing: .5px; }
+.marque b { color: var(--jaune); }
+.marque svg { width: 30px; height: 30px; flex: none; }
+.barre .infos { color: var(--doux); font-size: 15px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+.page { max-width: 1120px; margin: 0 auto; padding: clamp(16px, 3vw, 30px) max(4vw, 14px) 40px; }
+.panneau { background: var(--panneau); border: 1px solid var(--bord); border-radius: var(--rayon); padding: clamp(16px, 3vw, 26px); box-shadow: var(--ombre); }
+
+/* Boutons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px;
+  padding: 11px 18px; border: 0; border-radius: 11px; cursor: pointer; text-decoration: none;
+  background: var(--jaune); color: #16181b; font: 700 17px/1.2 "Barlow", sans-serif;
+}
+.btn:hover { background: var(--jaune2); }
+.btn:focus-visible, .option:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
+.btn.second { background: var(--panneau2); color: var(--texte); border: 1px solid var(--bord); }
+.btn.second:hover { border-color: var(--jaune); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.large { width: 100%; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+
+/* Formulaires */
+label { display: block; margin: 14px 0 6px; font-weight: 600; }
+input, select {
+  width: 100%; min-height: 48px; padding: 11px 13px; font: inherit; font-size: 17px; color: var(--texte);
+  background: #0f151b; border: 1px solid #3d4f60; border-radius: 10px;
+}
+.message { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: var(--panneau2); border-left: 4px solid var(--jaune); }
+.message.erreur { border-left-color: var(--rouge); }
+.message.succes { border-left-color: var(--vert); }
+.message:empty { display: none; }
+
+/* Accueil */
+.accueil { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 26px; align-items: center; min-height: calc(100vh - 140px); }
+.accueil .portes { display: grid; gap: 14px; margin-top: 22px; }
+.porte { display: flex; gap: 16px; align-items: center; padding: 18px; border-radius: var(--rayon); text-decoration: none;
+  color: var(--texte); background: var(--panneau); border: 2px solid var(--bord); }
+.porte:hover, .porte:focus-visible { border-color: var(--jaune); outline: none; }
+.porte .pastille { width: 52px; height: 52px; border-radius: 12px; flex: none; display: grid; place-items: center; background: var(--jaune); color: #16181b; font: 700 24px "Barlow Condensed"; }
+.porte strong { display: block; font-size: 20px; }
+.porte span { color: var(--doux); font-size: 15px; }
+.porte.inactive { opacity: .55; pointer-events: none; }
+.illustration-accueil { width: 100%; max-height: 62vh; }
+
+/* Tableau de bord élève */
+.entete-eleve { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 18px; }
+.niveau { display: inline-block; background: var(--jaune); color: #16181b; font-weight: 700; padding: 3px 12px; border-radius: 99px; }
+.jauge { height: 14px; border-radius: 99px; background: #2a3642; overflow: hidden; }
+.jauge > div { height: 100%; background: linear-gradient(90deg, var(--jaune), var(--vert)); transition: width .4s; }
+.section-type { margin-top: 26px; }
+.cartes { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.carte { display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: var(--rayon); background: var(--panneau); border: 1px solid var(--bord); }
+.carte h3 { margin: 0; }
+.carte .meta { display: flex; gap: 8px; flex-wrap: wrap; font-size: 14px; color: var(--doux); }
+.carte .actions { margin-top: auto; padding-top: 6px; }
+.etiquette { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 13px; font-weight: 700; background: var(--panneau2); border: 1px solid var(--bord); white-space: nowrap; }
+.etiquette.ok { background: #18432c; border-color: var(--vert); }
+.etiquette.ko { background: #4a2523; border-color: var(--rouge); }
+
+/* Jeu */
+.jeu { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 18px; align-items: start; }
+.zone { min-height: 60vh; }
+.cote { position: sticky; top: 14px; display: grid; gap: 10px; }
+.personnage { width: 100%; max-height: 260px; }
+.bulle { background: var(--panneau2); border: 1px solid var(--bord); border-radius: 14px; padding: 12px 14px; font-size: 15px; }
+.mission { color: var(--jaune); font: 700 15px "Barlow Condensed", sans-serif; letter-spacing: .6px; text-transform: uppercase; }
+.progression { position: relative; margin: 8px 0 4px; }
+.reperes { display: flex; justify-content: space-between; font-size: 12px; color: var(--doux); margin-top: 3px; }
+.stats { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+.stats span { background: var(--panneau2); border-radius: 9px; padding: 5px 10px; font-size: 15px; }
+.question { font-size: clamp(20px, 2.8vw, 26px); margin: 10px 0; text-wrap: pretty; }
+.illustration-question { display: block; max-width: 100%; max-height: 26vh; margin: 6px auto 10px; border-radius: 10px; object-fit: contain; }
+.options { display: grid; gap: 10px; margin: 12px 0; }
+.option {
+  display: flex; gap: 12px; align-items: center; width: 100%; min-height: 54px; padding: 12px 14px; text-align: left; cursor: pointer;
+  color: var(--texte); font: inherit; background: var(--panneau2); border: 2px solid var(--bord); border-radius: 12px;
+}
+.option .lettre { flex: none; width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; background: #11161c; color: var(--jaune); font-weight: 700; }
+.option:hover:not(:disabled) { border-color: var(--jaune); }
+.option.choisie { border-color: var(--bleu); background: #173247; }
+.option.bonne { border-color: var(--vert); background: #17432b; }
+.option.fausse { border-color: var(--rouge); background: #4b2421; }
+.option.eliminee { opacity: .3; text-decoration: line-through; }
+.option:disabled { cursor: default; }
+.retour { padding: 12px 14px; border-radius: 10px; margin: 10px 0; background: var(--panneau2); border-left: 4px solid var(--jaune); }
+.retour.bonne { border-left-color: var(--vert); }
+.retour.fausse { border-left-color: var(--rouge); }
+.apparait { animation: apparait .35s ease; }
+@keyframes apparait { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Bilan */
+.bilan { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 14px 0; }
+.bilan div { background: var(--panneau2); border-radius: 12px; padding: 12px; }
+.bilan small { color: var(--doux); display: block; }
+.bilan strong { font: 700 28px "Barlow Condensed", sans-serif; color: var(--jaune); }
+.correction { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 10px; }
+.correction li { background: var(--panneau2); border-radius: 12px; padding: 12px 14px; border-left: 4px solid var(--rouge); }
+.correction li.juste { border-left-color: var(--vert); }
+
+/* Fiches de cours et de TP */
+.fiche { max-width: 860px; margin: 0 auto; }
+.fiche section { margin-top: 22px; }
+.fiche table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 16px; }
+.fiche th, .fiche td { border-bottom: 1px solid var(--bord); padding: 8px 10px; text-align: left; vertical-align: top; }
+.fiche th { color: var(--jaune); }
+.fiche li { margin: 5px 0; }
+
+footer.pied { text-align: center; color: var(--doux); font-size: 13px; padding: 18px; }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .accueil { grid-template-columns: 1fr; min-height: 0; }
+  .illustration-accueil { max-height: 200px; order: -1; }
+  .jeu { grid-template-columns: 1fr; }
+  .cote { position: static; grid-template-columns: 64px minmax(0, 1fr); align-items: center; order: -1; }
+  .cote .personnage { max-height: 70px; }
+  .cote .controles { grid-column: 1 / -1; }
+  .zone { min-height: 0; }
+  .option { min-height: 48px; padding: 9px 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .apparait { animation: none; } .jauge > div { transition: none; } }
+@media print { .barre, .cote, .actions { display: none !important; } body { background: #fff; color: #000; } .panneau { box-shadow: none; } }

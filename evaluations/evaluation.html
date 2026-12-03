@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!-- HABILITATION_PLUS — evaluations/evaluation.html — Version 1.0.0 — 3 décembre 2026 — Moteur des évaluations (correction à la fin) -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Évaluation — HABILITATION_PLUS</title>
+<link rel="icon" href="../images/personnage.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-type="EVAL">
+<header class="barre">
+  <a class="marque" href="../connexion.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 L38 35 H2 Z" fill="#ffd200" stroke="#16181b" stroke-width="2" stroke-linejoin="round"/><path d="M22 12 L14 24 H20 L17 32 L27 19 H21 Z" fill="#16181b"/></svg><span>HABILITATION<b>_PLUS</b></span></a>
+  <span class="infos"><span id="qui"></span><a class="btn second" href="../connexion.html">Mes activités</a></span>
+</header>
+<main class="page jeu">
+  <section class="panneau zone" id="zone" aria-live="polite"><p class="doux">Chargement…</p></section>
+  <aside class="cote">
+    <img class="personnage" src="../images/personnage.svg" alt="Volt, le technicien">
+    <div class="bulle" id="bulle" aria-live="polite">Bienvenue !</div>
+    <div class="controles actions" style="margin:0">
+      <button class="btn second" id="lire" type="button">🗣 Lire la question</button>
+      <button class="btn second" id="sons" type="button">🔊 Sons : oui</button>
+    </div>
+  </aside>
+</main>
+<noscript><p class="page">JavaScript doit être activé pour utiliser cette activité.</p></noscript>
+<script src="../js/config.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/sons.js"></script>
+<script src="../js/jeu.js"></script>
+</body>
+</html>

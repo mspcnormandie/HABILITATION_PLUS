@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- HABILITATION_PLUS — index.html — Version 1.0.0 — 3 décembre 2026 — Page d'accueil -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HABILITATION_PLUS</title>
+<link rel="icon" href="images/personnage.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="barre">
+  <a class="marque" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 L38 35 H2 Z" fill="#ffd200" stroke="#16181b" stroke-width="2" stroke-linejoin="round"/><path d="M22 12 L14 24 H20 L17 32 L27 19 H21 Z" fill="#16181b"/></svg><span>HABILITATION<b>_PLUS</b></span></a>
+  <span class="infos" id="version"></span>
+</header>
+<main class="page">
+  <div class="accueil">
+    <div>
+      <h1>Préparer son habilitation électrique</h1>
+      <p class="doux">Cours, TP, jeux et évaluations du Bac Pro MSPC : B0 / B0V en Seconde, B1V en Première, BR en Terminale.</p>
+      <nav class="portes" aria-label="Accès">
+        <a class="porte" href="connexion.html">
+          <span class="pastille" aria-hidden="true">É</span>
+          <span><strong>Espace élèves</strong><span>Choisis ton groupe et ton nom, puis connecte-toi avec ta date de naissance.</span></span>
+        </a>
+        <a class="porte" id="porte-admin" href="#">
+          <span class="pastille" aria-hidden="true">P</span>
+          <span><strong>Administration</strong><span id="admin-texte">Réservée au professeur (compte Google).</span></span>
+        </a>
+      </nav>
+      <div class="message" id="message" role="status"></div>
+    </div>
+    <img class="illustration-accueil" src="images/personnage.svg" alt="Volt, le technicien d'HABILITATION_PLUS">
+  </div>
+</main>
+<footer class="pied">HABILITATION_PLUS — application pédagogique — aucune donnée d'élève n'est stockée sur ce site.</footer>
+<script src="js/config.js"></script>
+<script>
+{
+  const c = window.HP_CONFIG || {};
+  document.getElementById('version').textContent = 'Version ' + (c.VERSION || '');
+  const admin = document.getElementById('porte-admin');
+  if (c.ADMIN_URL) {
+    admin.href = c.ADMIN_URL;
+  } else {
+    admin.classList.add('inactive');
+    admin.setAttribute('aria-disabled', 'true');
+    document.getElementById('admin-texte').textContent = 'Disponible en version 1.1.';
+  }
+  if (!c.API_URL) {
+    const m = document.getElementById('message');
+    m.classList.add('erreur');
+    m.textContent = 'Installation à terminer : l\'adresse du serveur (API_URL) n\'est pas encore renseignée dans js/config.js.';
+  }
+}
+</script>
+</body>
+</html>

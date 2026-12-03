@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<!-- HABILITATION_PLUS — documentation.html — Version 1.0.0 — 3 décembre 2026 — Carte mentale, installation, historique -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HABILITATION_PLUS — Documentation</title>
+<link rel="icon" href="images/personnage.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .carte-mentale { background: var(--panneau); border: 1px solid var(--bord); border-radius: var(--rayon); padding: 10px; overflow-x: auto; }
+  .carte-mentale svg { display: block; width: 100%; min-width: 760px; height: auto; }
+  .carte-mentale text { font-family: Barlow, system-ui, sans-serif; fill: #eef2f5; }
+  ol.etapes > li { margin: 10px 0; }
+  code { background: #0f151b; padding: 1px 6px; border-radius: 5px; font-size: 15px; overflow-wrap: anywhere; }
+  nav.sommaire { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 0; }
+  nav.sommaire a { padding: 7px 12px; border: 1px solid var(--bord); border-radius: 8px; text-decoration: none; color: var(--texte); }
+</style>
+</head>
+<body>
+<header class="barre">
+  <a class="marque" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 L38 35 H2 Z" fill="#ffd200" stroke="#16181b" stroke-width="2" stroke-linejoin="round"/><path d="M22 12 L14 24 H20 L17 32 L27 19 H21 Z" fill="#16181b"/></svg><span>HABILITATION<b>_PLUS</b></span></a>
+  <span class="infos">Documentation — version 1.0.0</span>
+</header>
+<main class="page fiche" style="max-width:1080px">
+  <h1>Documentation</h1>
+  <nav class="sommaire"><a href="#carte">Carte mentale</a><a href="#fichiers">Fichiers</a><a href="#onglets">Classeur</a><a href="#installation">Installation</a><a href="#eleves">Ajouter des élèves</a><a href="#historique">Historique</a></nav>
+
+  <section id="carte">
+    <h2>Carte mentale de l'application</h2>
+    <div class="carte-mentale">
+      <svg viewBox="0 0 1100 560" role="img" aria-label="Carte mentale de HABILITATION_PLUS">
+        <g stroke-width="3" fill="none">
+          <path d="M550 280 C430 280 400 95 310 95" stroke="#ffd200"/><path d="M550 280 C430 280 400 280 310 280" stroke="#ffd200"/><path d="M550 280 C430 280 400 465 310 465" stroke="#ffd200"/>
+          <path d="M550 280 C670 280 700 95 790 95" stroke="#4fb3e8"/><path d="M550 280 C670 280 700 280 790 280" stroke="#4fb3e8"/><path d="M550 280 C670 280 700 465 790 465" stroke="#2fb36a"/>
+        </g>
+        <rect x="445" y="236" width="210" height="88" rx="12" fill="#0c1015" stroke="#ffd200" stroke-width="4"/>
+        <text x="550" y="273" text-anchor="middle" style="font:700 20px 'Barlow Condensed';fill:#ffd200">HABILITATION_PLUS</text>
+        <text x="550" y="300" text-anchor="middle" font-size="14">GitHub + Apps Script + Sheets</text>
+        <g font-size="13">
+          <rect x="10" y="30" width="300" height="130" rx="9" fill="#1a222b" stroke="#ffd200" stroke-width="2"/>
+          <text x="24" y="56" font-weight="700" font-size="16">Pages élèves (GitHub)</text>
+          <text x="24" y="80">index.html : accueil</text><text x="24" y="100">connexion.html : groupe, nom, date</text><text x="24" y="120">tableau : activités, notes, progression</text><text x="24" y="140">cours/ et tp/ : fiches</text>
+          <rect x="10" y="225" width="300" height="110" rx="9" fill="#1a222b" stroke="#ffd200" stroke-width="2"/>
+          <text x="24" y="251" font-weight="700" font-size="16">Moteur unique (js/jeu.js)</text>
+          <text x="24" y="275">jeux/jeu.html : correction immédiate</text><text x="24" y="295">evaluations/evaluation.html : à la fin</text><text x="24" y="315">missions, boucliers, XP, voix, sons</text>
+          <rect x="10" y="400" width="300" height="130" rx="9" fill="#1a222b" stroke="#ffd200" stroke-width="2"/>
+          <text x="24" y="426" font-weight="700" font-size="16">Outils communs (js/, css/)</text>
+          <text x="24" y="450">config.js : adresse du serveur</text><text x="24" y="470">api.js : appels + session 30 min</text><text x="24" y="490">sons.js : sons générés</text><text x="24" y="510">style.css : apparence commune</text>
+          <rect x="790" y="30" width="300" height="130" rx="9" fill="#1a222b" stroke="#4fb3e8" stroke-width="2"/>
+          <text x="804" y="56" font-weight="700" font-size="16">Serveur Apps Script</text>
+          <text x="804" y="80">Code.gs : API, liste fermée</text><text x="804" y="100">Securite.gs : date, blocage, jetons</text><text x="804" y="120">Eleves.gs : activités, correction</text><text x="804" y="140">Installation.gs : création du classeur</text>
+          <rect x="790" y="225" width="300" height="110" rx="9" fill="#1a222b" stroke="#4fb3e8" stroke-width="2"/>
+          <text x="804" y="251" font-weight="700" font-size="16">Classeur privé (13 onglets)</text>
+          <text x="804" y="275">CLASSES, ELEVES, NIVEAUX</text><text x="804" y="295">COURS, TP, JEUX, EVALUATIONS</text><text x="804" y="315">QUESTIONS, AFFECTATIONS, RESULTATS…</text>
+          <rect x="790" y="400" width="300" height="130" rx="9" fill="#1a222b" stroke="#2fb36a" stroke-width="2"/>
+          <text x="804" y="426" font-weight="700" font-size="16">À venir</text>
+          <text x="804" y="450">v1.1 : administration à 8 tuiles,</text><text x="804" y="470">import Pronote, export Excel,</text><text x="804" y="490">sauvegarde, report CPRO</text><text x="804" y="510">v1.2 : documentation finale</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section id="fichiers">
+    <h2>Fichiers</h2>
+    <table>
+      <thead><tr><th>Emplacement</th><th>Fichier</th><th>Rôle</th></tr></thead>
+      <tbody>
+        <tr><td>GitHub, racine</td><td><code>index.html</code></td><td>Accueil : Espace élèves, Administration</td></tr>
+        <tr><td>GitHub, racine</td><td><code>connexion.html</code></td><td>Connexion élève et tableau de ses activités</td></tr>
+        <tr><td>GitHub, racine</td><td><code>documentation.html</code></td><td>Cette page</td></tr>
+        <tr><td>GitHub, racine</td><td><code>README.md</code></td><td>Présentation du dépôt et versions</td></tr>
+        <tr><td>GitHub, <code>jeux/</code></td><td><code>jeu.html</code></td><td>Page des jeux (mode entraînement)</td></tr>
+        <tr><td>GitHub, <code>evaluations/</code></td><td><code>evaluation.html</code></td><td>Page des évaluations (correction à la fin)</td></tr>
+        <tr><td>GitHub, <code>cours/</code> et <code>tp/</code></td><td><code>exemple.html</code></td><td>Fiches d'exemple, à remplacer par les tiennes</td></tr>
+        <tr><td>GitHub, <code>js/</code></td><td><code>config.js</code>, <code>api.js</code>, <code>jeu.js</code>, <code>sons.js</code></td><td>Adresse du serveur, communication, moteur, sons</td></tr>
+        <tr><td>GitHub, <code>css/</code></td><td><code>style.css</code></td><td>Apparence commune</td></tr>
+        <tr><td>GitHub, <code>images/</code></td><td><code>personnage.svg</code></td><td>Volt, le personnage ; ajoute ici tes illustrations</td></tr>
+        <tr><td>Apps Script</td><td><code>Code.gs</code>, <code>Securite.gs</code>, <code>Eleves.gs</code>, <code>Installation.gs</code></td><td>Serveur : API, sécurité, espace élèves, installation</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="onglets">
+    <h2>Classeur HABILITATION_PLUS_DONNEES</h2>
+    <p>Créé automatiquement dans ton Google Drive, privé. Les noms d'onglets et d'entêtes ne doivent pas être modifiés ; l'ordre des colonnes, si.</p>
+    <table>
+      <thead><tr><th>Onglet</th><th>Contenu</th></tr></thead>
+      <tbody>
+        <tr><td>CLASSES</td><td>Classe, Classe complete (vide pour 2MPIA, 1MSPC, TMSPC), Niveaux (ex. <code>B0,B0V</code> ; vide = hérité), Active</td></tr>
+        <tr><td>ELEVES</td><td>ID unique, Nom, Prenom, Classe (le groupe), Date naissance (JJ/MM/AAAA), Actif</td></tr>
+        <tr><td>NIVEAUX</td><td>B0, B0V, B1V, BR</td></tr>
+        <tr><td>COURS, TP</td><td>ID, Titre, Description, Lien (ex. <code>cours/exemple.html</code> ou adresse complète), Actif</td></tr>
+        <tr><td>JEUX</td><td>ID, Titre, Description, Nombre questions, Nombre missions, Titres missions (séparés par ;), Actif</td></tr>
+        <tr><td>EVALUATIONS</td><td>ID, Titre, Description, Nombre questions, Tentatives max (0 = illimité), Actif</td></tr>
+        <tr><td>QUESTIONS</td><td>ID, Activite (ID du jeu ou de l'évaluation), Mission, Question, Reponse A à D, Bonne reponse (A à D), Explication, Illustration (adresse d'image, facultatif), Actif</td></tr>
+        <tr><td>AFFECTATIONS</td><td>ID, Type (COURS, TP, JEU, EVAL), Activite (son ID), Cible (groupe, classe complète ou niveau), Actif</td></tr>
+        <tr><td>RESULTATS</td><td>Une ligne par tentative ; case « Reporte CPRO » à cocher</td></tr>
+        <tr><td>AVIS</td><td>Appréciations par tranche de note, tirées au hasard</td></tr>
+        <tr><td>PARAMETRES</td><td>Seuil de réussite, durée de session, nombre d'essais, durée du blocage</td></tr>
+        <tr><td>JOURNAL</td><td>Échecs de connexion, blocages, erreurs (jamais de date de naissance)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="installation">
+    <h2>Installation de la version 1.0.0</h2>
+    <h3>A. Le serveur Apps Script (environ 10 minutes)</h3>
+    <ol class="etapes">
+      <li>Ouvre <a href="https://script.google.com">script.google.com</a> avec ton compte Google, puis <strong>Nouveau projet</strong>. Renomme-le <strong>HABILITATION_PLUS</strong> (clic sur « Projet sans titre »).</li>
+      <li>Remplace tout le contenu de <code>Code.gs</code> par celui du fichier fourni.</li>
+      <li>Clique sur <strong>+</strong> à côté de « Fichiers », puis <strong>Script</strong>, et nomme-le <code>Securite</code>. Colle le contenu de <code>Securite.gs</code>. Fais de même pour <code>Eleves</code> et <code>Installation</code>.</li>
+      <li>Enregistre (icône disquette). En haut, choisis la fonction <strong>installer</strong> puis clique sur <strong>Exécuter</strong>.</li>
+      <li>Google demande une autorisation : choisis ton compte. Si l'écran « Google n'a pas validé cette application » apparaît, clique sur <strong>Paramètres avancés</strong>, puis <strong>Accéder à HABILITATION_PLUS</strong>, puis <strong>Autoriser</strong>. C'est normal pour un script personnel.</li>
+      <li>Le journal d'exécution affiche l'adresse du classeur <strong>HABILITATION_PLUS_DONNEES</strong>, créé dans ton Drive.</li>
+      <li><strong>Déployer → Nouveau déploiement</strong>. Roue dentée : <strong>Application Web</strong>. Description : <code>API élèves v1.0.0</code>. Exécuter en tant que : <strong>Moi</strong>. Qui a accès : <strong>Tout le monde</strong>. Clique sur <strong>Déployer</strong>.</li>
+      <li>Copie l'<strong>URL de l'application Web</strong> (elle se termine par <code>/exec</code>).</li>
+    </ol>
+    <h3>B. Le site GitHub (environ 5 minutes)</h3>
+    <ol class="etapes">
+      <li>Sur GitHub, crée un nouveau dépôt <strong>public</strong> nommé <strong>HABILITATION_PLUS</strong>.</li>
+      <li><strong>Add file → Upload files</strong> : glisse <em>le contenu</em> du dossier <code>github</code> (les fichiers et dossiers, pas le dossier lui-même), puis <strong>Commit changes</strong>.</li>
+      <li>Ouvre <code>js/config.js</code> sur GitHub, clique sur le crayon, colle l'URL entre les apostrophes de <code>API_URL: ''</code>, puis <strong>Commit changes</strong>.</li>
+      <li><strong>Settings → Pages</strong> : Source « Deploy from a branch », branche <strong>main</strong>, dossier <strong>/ (root)</strong>, <strong>Save</strong>. Après une à deux minutes, le site est à l'adresse <code>https://TON-COMPTE.github.io/HABILITATION_PLUS/</code>.</li>
+    </ol>
+    <h3>C. Test</h3>
+    <ol class="etapes">
+      <li>Ouvre le site, puis <strong>Espace élèves</strong> : groupe <strong>2MPIA1</strong>, nom <strong>TEST Eleve</strong>, date <strong>01/01/2010</strong>.</li>
+      <li>Joue au jeu « Les bases de l'habilitation B0 » jusqu'au bilan.</li>
+      <li>Vérifie qu'une ligne est apparue dans l'onglet <strong>RESULTATS</strong> du classeur.</li>
+      <li>Ensuite, garde l'élève TEST pour tes démonstrations, ou décoche sa case <strong>Actif</strong>.</li>
+    </ol>
+    <h3>Mettre à jour le serveur plus tard</h3>
+    <p><strong>Déployer → Gérer les déploiements</strong>, crayon, Version : <strong>Nouvelle version</strong>, puis <strong>Déployer</strong>. L'URL ne change pas : inutile de modifier <code>config.js</code>. Ne crée pas de nouveau déploiement à chaque mise à jour.</p>
+  </section>
+
+  <section id="eleves">
+    <h2>Ajouter des élèves (en attendant l'administration v1.1)</h2>
+    <p>Dans l'onglet <strong>ELEVES</strong>, une ligne par élève : un ID unique (E0002, E0003…), Nom, Prénom, groupe dans <strong>Classe</strong> (2MPIA1, 2MPIA2, 1MSPC1…), date au format <strong>JJ/MM/AAAA</strong>, case <strong>Actif</strong> cochée. Tu peux coller une liste depuis Excel. L'import automatique du fichier Pronote arrivera en version 1.1.</p>
+    <p>Pour ouvrir une activité à une classe entière, ajoute une ligne dans <strong>AFFECTATIONS</strong> avec la cible <code>2MPIA</code> ; pour un seul groupe, <code>2MPIA1</code> ; pour un niveau, <code>B0</code>.</p>
+  </section>
+
+  <section id="historique">
+    <h2>Historique des versions</h2>
+    <table>
+      <thead><tr><th>Version</th><th>Date</th><th>Modifications</th></tr></thead>
+      <tbody>
+        <tr><td>1.0.0</td><td>3 décembre 2026</td><td>Première version : serveur Apps Script écrit à neuf (API à liste fermée, blocage après 5 dates fausses, jetons de 30 min), création automatique du classeur (13 onglets), accueil, connexion par groupe et nom, tableau de bord élève avec progression, moteur unique jeux et évaluations, jeu B0 de 24 questions, fiches cours et TP d'exemple, documentation.</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <div class="actions"><a class="btn" href="index.html">Retour à l'accueil</a></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<!-- HABILITATION_PLUS — connexion.html — Version 1.0.0 — 3 décembre 2026 — Espace élèves -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HABILITATION_PLUS — Espace élèves</title>
+<link rel="icon" href="images/personnage.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="barre">
+  <a class="marque" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 L38 35 H2 Z" fill="#ffd200" stroke="#16181b" stroke-width="2" stroke-linejoin="round"/><path d="M22 12 L14 24 H20 L17 32 L27 19 H21 Z" fill="#16181b"/></svg><span>HABILITATION<b>_PLUS</b></span></a>
+  <span class="infos"><span id="qui"></span><button class="btn second cache" id="deconnexion" type="button">Se déconnecter</button></span>
+</header>
+
+<main class="page">
+  <!-- Étape 1 : connexion -->
+  <section id="ecran-connexion" class="cache">
+    <div class="panneau" style="max-width:520px;margin:0 auto">
+      <h1>Espace élèves</h1>
+      <p class="doux">Choisis ton groupe, puis ton nom, et saisis ta date de naissance.</p>
+      <form id="formulaire" novalidate>
+        <label for="groupe">Groupe</label>
+        <select id="groupe" required><option value="">Chargement…</option></select>
+        <label for="eleve">Nom</label>
+        <select id="eleve" required disabled><option value="">Choisis d'abord ton groupe</option></select>
+        <label for="date">Date de naissance (JJ/MM/AAAA)</label>
+        <input id="date" type="text" inputmode="numeric" autocomplete="off" placeholder="JJ/MM/AAAA" maxlength="10" required>
+        <div class="actions"><button class="btn large" id="valider" type="submit">Se connecter</button></div>
+        <div class="message" id="message-connexion" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Étape 2 : tableau de bord de l'élève -->
+  <section id="ecran-eleve" class="cache">
+    <div class="entete-eleve">
+      <div>
+        <h1 id="bonjour"></h1>
+        <p class="doux" id="classe"></p>
+      </div>
+      <div style="min-width:min(320px,100%)">
+        <p style="margin-bottom:6px"><strong>Ma progression</strong> <span class="doux" id="progression-texte"></span></p>
+        <div class="jauge" role="progressbar" aria-label="Activités réussies" id="jauge"><div style="width:0"></div></div>
+      </div>
+    </div>
+    <div class="message" id="message-eleve" role="status" aria-live="polite"></div>
+    <div id="activites"></div>
+  </section>
+</main>
+<footer class="pied">HABILITATION_PLUS — <span id="version"></span></footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const el = HP.el;
+  $('version').textContent = 'version ' + ((window.HP_CONFIG || {}).VERSION || '');
+
+  const TYPES = {
+    COURS: { titre: 'Cours', bouton: 'Ouvrir le cours' },
+    TP: { titre: 'TP', bouton: 'Ouvrir la fiche' },
+    JEU: { titre: 'Jeux', bouton: 'Jouer' },
+    EVAL: { titre: 'Évaluations', bouton: 'Commencer' }
+  };
+
+  function memoriser(cle, valeur) { try { localStorage.setItem(cle, valeur); } catch (e) { /* ignoré */ } }
+  function relire(cle) { try { return localStorage.getItem(cle) || ''; } catch (e) { return ''; } }
+
+  function message(id, texte, type) {
+    const m = $(id);
+    m.className = 'message' + (type ? ' ' + type : '');
+    m.textContent = texte || '';
+  }
+
+  function remplir(select, valeurs, invite) {
+    select.replaceChildren(new Option(invite, ''));
+    valeurs.forEach(v => select.append(new Option(v.texte, v.valeur)));
+  }
+
+  /* ---------- Connexion ---------- */
+
+  async function afficherConnexion() {
+    $('ecran-eleve').classList.add('cache');
+    $('ecran-connexion').classList.remove('cache');
+    $('deconnexion').classList.add('cache');
+    $('qui').textContent = '';
+    try {
+      const r = await HP.appel('groupes');
+      remplir($('groupe'), r.groupes.map(g => ({ texte: g, valeur: g })), 'Choisis ton groupe');
+      const dernier = relire('hp_groupe');
+      if (dernier && r.groupes.includes(dernier)) { $('groupe').value = dernier; chargerEleves(); }
+    } catch (e) {
+      remplir($('groupe'), [], 'Indisponible');
+      message('message-connexion', e.message, 'erreur');
+    }
+  }
+
+  async function chargerEleves() {
+    const groupe = $('groupe').value;
+    const choix = $('eleve');
+    choix.disabled = true;
+    if (!groupe) { remplir(choix, [], 'Choisis d\'abord ton groupe'); return; }
+    remplir(choix, [], 'Chargement…');
+    try {
+      const r = await HP.appel('eleves', { classe: groupe });
+      remplir(choix, r.eleves.map(x => ({ texte: x.nom + ' ' + x.prenom, valeur: x.id })),
+        r.eleves.length ? 'Choisis ton nom' : 'Aucun élève dans ce groupe');
+      choix.disabled = !r.eleves.length;
+      memoriser('hp_groupe', groupe);
+    } catch (e) {
+      remplir(choix, [], 'Indisponible');
+      message('message-connexion', e.message, 'erreur');
+    }
+  }
+
+  // Ajoute les barres obliques pendant la saisie : 01012010 → 01/01/2010
+  $('date').addEventListener('input', e => {
+    const chiffres = e.target.value.replace(/\D/g, '').slice(0, 8);
+    e.target.value = [chiffres.slice(0, 2), chiffres.slice(2, 4), chiffres.slice(4)].filter(Boolean).join('/');
+  });
+  $('groupe').addEventListener('change', chargerEleves);
+
+  $('formulaire').addEventListener('submit', async e => {
+    e.preventDefault();
+    const id = $('eleve').value, date = $('date').value;
+    if (!id) return message('message-connexion', 'Choisis ton groupe et ton nom.', 'erreur');
+    if (date.replace(/\D/g, '').length !== 8) return message('message-connexion', 'Saisis ta date de naissance au format JJ/MM/AAAA.', 'erreur');
+    $('valider').disabled = true;
+    message('message-connexion', 'Vérification…');
+    try {
+      const r = await HP.appel('connexion', { id: id, date: date });
+      $('date').value = '';
+      HP.enregistrerSession(r.jeton, r.eleve, r.duree);
+      message('message-connexion', '');
+      afficherEleve();
+    } catch (err) {
+      message('message-connexion', err.message, 'erreur');
+    } finally {
+      $('valider').disabled = false;
+    }
+  });
+
+  $('deconnexion').addEventListener('click', () => {
+    HP.effacerSession();
+    afficherConnexion();
+  });
+
+  /* ---------- Tableau de bord ---------- */
+
+  function lienActivite(a) {
+    if (a.type === 'JEU') return 'jeux/jeu.html?id=' + encodeURIComponent(a.id);
+    if (a.type === 'EVAL') return 'evaluations/evaluation.html?id=' + encodeURIComponent(a.id);
+    return /^https?:\/\//i.test(a.lien) ? a.lien : (a.lien || '').replace(/^\/+/, '');
+  }
+
+  function carte(a, seuil) {
+    const c = el('article', null, 'carte');
+    c.append(el('h3', a.titre));
+    if (a.description) c.append(el('p', a.description, 'doux petit'));
+    const meta = el('div', null, 'meta');
+    if (a.type === 'JEU' || a.type === 'EVAL') {
+      if (a.meilleure === null || a.meilleure === undefined) {
+        meta.append(el('span', 'Pas encore fait', 'etiquette'));
+      } else {
+        meta.append(el('span', 'Meilleure note : ' + HP.formaterNote(a.meilleure) + ' / 20',
+          'etiquette ' + (a.meilleure >= seuil ? 'ok' : 'ko')));
+        meta.append(el('span', a.tentatives + ' essai' + (a.tentatives > 1 ? 's' : ''), 'etiquette'));
+      }
+      if (a.type === 'EVAL' && a.tentativesMax > 0) {
+        meta.append(el('span', 'Limite : ' + a.tentativesMax + ' essai' + (a.tentativesMax > 1 ? 's' : ''), 'etiquette'));
+      }
+    }
+    c.append(meta);
+    const actions = el('div', null, 'actions');
+    const lien = el('a', TYPES[a.type].bouton, 'btn');
+    lien.href = lienActivite(a);
+    if (a.type === 'COURS' || a.type === 'TP') { lien.target = '_blank'; lien.rel = 'noopener'; }
+    const epuise = a.type === 'EVAL' && a.tentativesMax > 0 && a.tentatives >= a.tentativesMax;
+    if (epuise) { lien.removeAttribute('href'); lien.classList.add('second'); lien.textContent = 'Essais terminés'; lien.setAttribute('aria-disabled', 'true'); }
+    actions.append(lien);
+    c.append(actions);
+    return c;
+  }
+
+  async function afficherEleve() {
+    const s = HP.session();
+    if (!s) return afficherConnexion();
+    $('ecran-connexion').classList.add('cache');
+    $('ecran-eleve').classList.remove('cache');
+    $('deconnexion').classList.remove('cache');
+    $('qui').textContent = s.eleve.prenom + ' ' + s.eleve.nom;
+    $('bonjour').textContent = 'Bonjour ' + s.eleve.prenom + ' !';
+    $('activites').replaceChildren();
+    message('message-eleve', 'Chargement de tes activités…');
+    try {
+      const r = await HP.appel('activites', { jeton: s.jeton });
+      message('message-eleve', '');
+      const e = r.eleve;
+      $('classe').replaceChildren(
+        document.createTextNode(e.nom + ' ' + e.prenom + ' — ' + e.classe + ' — '),
+        el('span', 'Niveau ' + (e.niveaux || 'non défini'), 'niveau'));
+      const p = r.progression;
+      $('progression-texte').textContent = p.total ? p.reussies + ' / ' + p.total + ' activités réussies' : 'aucune activité notée';
+      const pct = p.total ? Math.round(p.reussies / p.total * 100) : 0;
+      $('jauge').firstElementChild.style.width = pct + '%';
+      $('jauge').setAttribute('aria-valuenow', pct);
+
+      if (!r.activites.length) {
+        message('message-eleve', 'Aucune activité n\'est encore ouverte pour ton groupe.');
+        return;
+      }
+      Object.keys(TYPES).forEach(type => {
+        const liste = r.activites.filter(a => a.type === type);
+        if (!liste.length) return;
+        const section = el('section', null, 'section-type');
+        section.append(el('h2', TYPES[type].titre));
+        const grille = el('div', null, 'cartes');
+        liste.forEach(a => grille.append(carte(a, p.seuil)));
+        section.append(grille);
+        $('activites').append(section);
+      });
+    } catch (err) {
+      if (err.code === 'SESSION') { afficherConnexion(); message('message-connexion', err.message, 'erreur'); return; }
+      message('message-eleve', err.message, 'erreur');
+    }
+  }
+
+  // Au retour d'un jeu (bouton Précédent), on rafraîchit les notes.
+  window.addEventListener('pageshow', ev => { if (ev.persisted && HP.session()) afficherEleve(); });
+
+  HP.session() ? afficherEleve() : afficherConnexion();
+}
+</script>
+</body>
+</html>
