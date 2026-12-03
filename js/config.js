@@ -8,7 +8,7 @@
  * Ces adresses ne sont pas secrètes : aucune donnée d'élève n'est dans ce fichier.
  */
 window.HP_CONFIG = {
-  API_URL: '',
+  API_URL: 'https://script.google.com/macros/s/AKfycbxtngHDnDvoDC3Vfgn1VEXxLIlNRCiGth3JEjVLiwbvP_Lg_UFZ8IMSibLPQsSeWVS0/exec',
   ADMIN_URL: '',
   VERSION: '1.2.0'
 };
