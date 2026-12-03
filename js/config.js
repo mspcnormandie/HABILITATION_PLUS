@@ -9,7 +9,7 @@
  */
 window.HP_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbxtngHDnDvoDC3Vfgn1VEXxLIlNRCiGth3JEjVLiwbvP_Lg_UFZ8IMSibLPQsSeWVS0/exec',
-  ADMIN_URL: '',
+  ADMIN_URL: 'https://script.google.com/macros/s/AKfycbxtngHDnDvoDC3Vfgn1VEXxLIlNRCiGth3JEjVLiwbvP_Lg_UFZ8IMSibLPQsSeWVS0/exec',
   VERSION: '1.2.0'
 };
 
