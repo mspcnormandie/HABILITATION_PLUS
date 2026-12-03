@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!-- HABILITATION_PLUS — qrcodes.html — Version 1.3.0 — 4 décembre 2026 — Fiche de QR codes à imprimer -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QR codes des QCM — HABILITATION_PLUS</title>
+<link rel="icon" href="images/personnage.svg">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .outils-qr { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 12px 0 18px; }
+  .outils-qr button.choisi { background: var(--jaune); color: #16181b; }
+  .planche { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+  .qr { background: #fff; color: #16181b; border-radius: 12px; padding: 14px; text-align: center; break-inside: avoid; }
+  .qr .code { display: grid; place-items: center; min-height: 170px; }
+  .qr .code svg { width: 160px; height: 160px; }
+  .qr strong { display: block; font: 700 18px/1.15 "Barlow Condensed", sans-serif; margin-top: 8px; }
+  .qr small { display: block; color: #555; font-size: 11px; word-break: break-all; margin-top: 4px; }
+  .qr .niveau { background: #ffd200; border-radius: 99px; padding: 1px 10px; font-weight: 700; font-size: 13px; }
+  @media print {
+    body { background: #fff; } .barre, .outils-qr, .ecran { display: none !important; }
+    .page { padding: 0; max-width: none; } .planche { grid-template-columns: repeat(3, 1fr); gap: 8mm; }
+    .qr { border: 1px solid #bbb; }
+  }
+</style>
+</head>
+<body>
+<header class="barre">
+  <a class="marque" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 L38 35 H2 Z" fill="#ffd200" stroke="#16181b" stroke-width="2" stroke-linejoin="round"/><path d="M22 12 L14 24 H20 L17 32 L27 19 H21 Z" fill="#16181b"/></svg><span>HABILITATION<b>_PLUS</b></span></a>
+  <span class="infos">QR codes des QCM</span>
+</header>
+<main class="page">
+  <h1 class="ecran">QR codes des QCM</h1>
+  <p class="doux ecran">L'élève scanne le code, se connecte, et arrive directement sur le QCM. Choisis un niveau puis imprime (3 codes par ligne).</p>
+  <div class="outils-qr">
+    <button class="btn second" data-n="B0V" type="button">B0V (Seconde)</button>
+    <button class="btn second" data-n="B1V" type="button">B1V (Première)</button>
+    <button class="btn second" data-n="BR" type="button">BR (Terminale)</button>
+    <button class="btn second" data-n="" type="button">Tous</button>
+    <button class="btn" id="imprimer" type="button">Imprimer</button>
+  </div>
+  <div class="message" id="message" role="status"></div>
+  <div class="planche" id="planche"></div>
+</main>
+<script src="js/qrcode.js"></script>
+<script>
+{
+  const QCM = [{"n": "B0V", "id": "JEU-B0V-00", "t": "QCM 00 — Présentation de l'habilitation B0V", "p": "jeux/jeu.html"}, {"n": "B0V", "id": "JEU-B0V-01", "t": "QCM 01 — Réglementation et sécurité des installations électriques", "p": "jeux/jeu.html"}, {"n": "B0V", "id": "JEU-B0V-02", "t": "QCM 02 — Habilitation électrique en maintenance industrielle", "p": "jeux/jeu.html"}, {"n": "B0V", "id": "JEU-B0V-03", "t": "QCM 03 — Introduction à l'électricité", "p": "jeux/jeu.html"}, {"n": "B0V", "id": "JEU-B0V-04", "t": "QCM 04 — Le risque électrique", "p": "jeux/jeu.html"}, {"n": "B0V", "id": "JEU-B0V-05", "t": "QCM 05 — Classement des installations électriques", "p": "jeux/jeu.html"}, {"n": "B0V", "id": "JEU-B0V-06", "t": "QCM 06 — Organisation des rôles en habilitation électrique", "p": "jeux/jeu.html"}, {"n": "B0V", "id": "JEU-B0V-07", "t": "QCM 07 — Voisinage de pièces nues sous tension", "p": "jeux/jeu.html"}, {"n": "B0V", "id": "JEU-B0V-08", "t": "QCM 08 — La consignation des énergies", "p": "jeux/jeu.html"}, {"n": "B0V", "id": "JEU-B0V-09", "t": "QCM 09 — Matériel et équipements de protection", "p": "jeux/jeu.html"}, {"n": "B0V", "id": "JEU-B0V-10", "t": "QCM 10 — Conduite à tenir en cas d'accident d'origine électrique", "p": "jeux/jeu.html"}, {"n": "B0V", "id": "EVAL-B0V-FINALE", "t": "Évaluation finale B0V", "p": "evaluations/evaluation.html"}, {"n": "B1V", "id": "JEU-B1V-01", "t": "QCM B1V 01 — Le rôle de l'exécutant B1V", "p": "jeux/jeu.html"}, {"n": "B1V", "id": "JEU-B1V-02", "t": "QCM B1V 02 — Consignation et vérification d'absence de tension", "p": "jeux/jeu.html"}, {"n": "B1V", "id": "JEU-B1V-03", "t": "QCM B1V 03 — Équipements, risques et conduite à tenir", "p": "jeux/jeu.html"}, {"n": "B1V", "id": "EVAL-B1V-FINALE", "t": "Évaluation finale B1V", "p": "evaluations/evaluation.html"}, {"n": "BR", "id": "JEU-BR-01", "t": "QCM BR 01 — Le rôle du chargé d'intervention BR", "p": "jeux/jeu.html"}, {"n": "BR", "id": "JEU-BR-02", "t": "QCM BR 02 — Méthode d'intervention et mesurages", "p": "jeux/jeu.html"}, {"n": "BR", "id": "JEU-BR-03", "t": "QCM BR 03 — Risques, protections et accident", "p": "jeux/jeu.html"}, {"n": "BR", "id": "EVAL-BR-FINALE", "t": "Évaluation finale BR", "p": "evaluations/evaluation.html"}];
+  const base = location.href.replace(/[^/]*([?#].*)?$/, '');
+  const planche = document.getElementById('planche');
+  function afficher(niveau) {
+    document.querySelectorAll('[data-n]').forEach(b => b.classList.toggle('choisi', b.dataset.n === niveau));
+    planche.replaceChildren();
+    QCM.filter(q => !niveau || q.n === niveau).forEach(q => {
+      const url = base + q.p + '?id=' + encodeURIComponent(q.id);
+      const carte = document.createElement('div');
+      carte.className = 'qr';
+      const code = document.createElement('div');
+      code.className = 'code';
+      const niv = document.createElement('span'); niv.className = 'niveau'; niv.textContent = q.n;
+      const titre = document.createElement('strong'); titre.textContent = q.t;
+      const lien = document.createElement('small'); lien.textContent = url;
+      carte.append(niv, code, titre, lien);
+      planche.append(carte);
+      if (window.qrcode) {
+        const qr = qrcode(0, 'M');
+        qr.addData(url);
+        qr.make();
+        code.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+        const svg = code.querySelector('svg');
+        if (svg) { svg.setAttribute('width', '160'); svg.setAttribute('height', '160'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'QR code : ' + q.t); }
+      } else code.textContent = 'QR code indisponible';
+    });
+    if (!window.qrcode) {
+      const m = document.getElementById('message');
+      m.className = 'message erreur';
+      m.textContent = 'La bibliothèque des QR codes ne s\'est pas chargée (réseau). Les liens restent affichés sous chaque carte.';
+    }
+  }
+  document.querySelectorAll('[data-n]').forEach(b => b.addEventListener('click', () => afficher(b.dataset.n)));
+  document.getElementById('imprimer').addEventListener('click', () => window.print());
+  afficher(new URLSearchParams(location.search).get('niveau') || 'B0V');
+}
+</script>
+</body>
+</html>

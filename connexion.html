@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- HABILITATION_PLUS — connexion.html — Version 1.2.0 — 3 décembre 2026 — Espace élèves
+<!-- HABILITATION_PLUS — connexion.html — Version 1.3.0 — 4 décembre 2026 — Espace élèves
+     1.3.0 : « Mon parcours » (reste à faire, historique des essais).
      1.2.0 : paramètre ?suite= pour revenir directement à un QCM après la connexion (liens, QR codes). -->
 <html lang="fr">
 <head>
@@ -49,6 +50,7 @@
       </div>
     </div>
     <div class="message" id="message-eleve" role="status" aria-live="polite"></div>
+    <div id="parcours"></div>
     <div id="activites"></div>
   </section>
 </main>
@@ -218,6 +220,7 @@
       $('jauge').firstElementChild.style.width = pct + '%';
       $('jauge').setAttribute('aria-valuenow', pct);
 
+      afficherParcours(r);
       if (!r.activites.length) {
         message('message-eleve', 'Aucune activité n\'est encore ouverte pour ton groupe.');
         return;
@@ -236,6 +239,55 @@
       if (err.code === 'SESSION') { afficherConnexion(); message('message-connexion', err.message, 'erreur'); return; }
       message('message-eleve', err.message, 'erreur');
     }
+  }
+
+  /** « Mon parcours » : ce qu'il reste à faire et l'historique des essais. */
+  function afficherParcours(r) {
+    const zone = $('parcours');
+    zone.replaceChildren();
+    const seuil = r.progression.seuil;
+    const aFaire = r.activites.filter(a => (a.type === 'JEU' || a.type === 'EVAL') &&
+      (a.meilleure === null || a.meilleure === undefined || a.meilleure < seuil) &&
+      !(a.type === 'EVAL' && a.tentativesMax > 0 && a.tentatives >= a.tentativesMax));
+    const bloc = el('section', null, 'panneau');
+    bloc.style.marginBottom = '18px';
+    bloc.append(el('h2', 'Mon parcours'));
+    if (!aFaire.length) {
+      bloc.append(el('p', r.activites.length ? '✅ Bravo : toutes tes activités notées sont réussies.' : 'Aucune activité pour l\'instant.', 'doux'));
+    } else {
+      bloc.append(el('p', 'Il te reste ' + aFaire.length + ' activité' + (aFaire.length > 1 ? 's' : '') + ' à réussir (au moins ' + seuil + '/20) :', 'doux'));
+      const liste = el('ul');
+      aFaire.slice(0, 8).forEach(a => {
+        const li = el('li');
+        const lien = el('a', a.titre);
+        lien.href = lienActivite(a);
+        li.append(lien, document.createTextNode(a.meilleure === null || a.meilleure === undefined ? ' — pas encore fait' : ' — meilleure note ' + HP.formaterNote(a.meilleure) + '/20'));
+        liste.append(li);
+      });
+      if (aFaire.length > 8) liste.append(el('li', '… et ' + (aFaire.length - 8) + ' autre(s) plus bas.', 'doux'));
+      bloc.append(liste);
+    }
+    const h = r.historique || [];
+    if (h.length) {
+      const details = el('details');
+      details.append(el('summary', 'Mon historique (' + h.length + ' essai' + (h.length > 1 ? 's' : '') + ')'));
+      const table = el('table');
+      table.style.cssText = 'width:100%;border-collapse:collapse;margin-top:8px;font-size:15px';
+      h.forEach(x => {
+        const tr = el('tr');
+        tr.style.borderBottom = '1px solid var(--bord)';
+        const note = x.note === null || x.note === undefined ? '' : HP.formaterNote(x.note) + '/20';
+        [x.date, x.titre].forEach(t => { const td = el('td', t); td.style.padding = '6px 4px'; tr.append(td); });
+        const td = el('td');
+        td.style.cssText = 'padding:6px 4px;text-align:right;white-space:nowrap';
+        td.append(el('span', note, 'etiquette ' + (x.note >= seuil ? 'ok' : 'ko')));
+        tr.append(td);
+        table.append(tr);
+      });
+      details.append(table);
+      bloc.append(details);
+    }
+    zone.append(bloc);
   }
 
   // Au retour d'un jeu (bouton Précédent), on rafraîchit les notes.
